@@ -1,0 +1,152 @@
+﻿/* Retain the approved D-3 layout, including the space reserved for the control. */
+.hero:has(.monthly-selection:not([hidden])) {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.monthly-selection {
+  --selection-rule: rgb(27 59 43 / 36%);
+  width: min(536px, calc(100% - 56px));
+  justify-self: end;
+  align-self: end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: end;
+  column-gap: 8px;
+  margin: 0 max(60px, calc((100% - 1560px) / 2)) 63px 0;
+  color: var(--hero-ink);
+}
+
+.monthly-selection[hidden] {
+  display: none;
+}
+
+:root[data-hero-theme="night"] .monthly-selection {
+  --selection-rule: rgb(229 188 69 / 63%);
+}
+
+.monthly-selection-art {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  position: relative;
+  width: 320px;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.monthly-selection-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.monthly-selection-info {
+  visibility: hidden;
+  grid-column: 1;
+  grid-row: 1;
+  border-top: 1px solid var(--selection-rule);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  column-gap: 8px;
+  padding-top: 5px;
+  min-height: 68px;
+  align-items: end;
+}
+
+.monthly-selection-meta {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  font: 11px/16px "IBM Plex Mono", Consolas, monospace;
+  letter-spacing: .4px;
+}
+
+.monthly-selection-meta time {
+  font-size: 10px;
+}
+
+.monthly-selection-track {
+  grid-column: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 0;
+}
+
+.monthly-selection-artist,
+.monthly-selection-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.monthly-selection-artist {
+  font: 12px/17px Inter, Arial, sans-serif;
+}
+
+.monthly-selection-title {
+  font: 25px/30px "Cormorant Garamond", Baskerville, "Times New Roman", serif;
+}
+
+@media (max-width: 768px) {
+  .monthly-selection {
+    width: min(258px, calc(100% - 40px));
+    justify-self: center;
+    justify-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+    margin: 0 0 23px;
+  }
+
+  .monthly-selection-art {
+    grid-column: 1;
+    width: 176px;
+  }
+
+  .monthly-selection-info {
+    grid-row: 2;
+    width: 100%;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    column-gap: 0;
+  }
+
+  .monthly-selection-meta {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 8px;
+    text-align: center;
+  }
+
+  .monthly-selection-track {
+    grid-column: 2;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 0;
+    text-align: center;
+  }
+
+}
+
+
+@media (min-width: 769px) {
+  .monthly-selection-art {
+    height: 264px;
+  }
+
+  .monthly-selection-art img {
+    position: absolute;
+    bottom: 0;
+    height: auto;
+  }
+
+  .hero:has(.monthly-selection:not([hidden])) .hero-inner {
+    /* Reserve the approved assembly without shifting any existing HERO copy. */
+    padding-bottom: 43px;
+  }
+}
