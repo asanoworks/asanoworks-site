@@ -85,15 +85,23 @@
     </p>
 
   </div>
-  <div class="jerk-grill" aria-hidden="true">
-    <img class="jerkman" src="images/jerkman.webp" width="600" height="600" alt="">
-    <svg class="grill-smoke" viewBox="0 0 400 400" focusable="false">
+  <div class="jerk-grill">
+    <button class="jerk-talk" type="button" aria-label="ジャークマンと話す">
+      <img class="jerkman" src="images/jerkman.webp" width="600" height="600" alt="">
+    </button>
+    <svg aria-hidden="true" class="grill-smoke" viewBox="0 0 400 400" focusable="false">
       <g>
         <path d="M74 143 C77 120 54 130 56 111 Q39 105 48 91 C55 104 72 91 73 109 S96 122 74 143Z"/>
         <path d="M107 139 C112 122 88 122 94 104 Q71 98 84 76 C90 98 116 78 111 100 Q136 112 107 139Z"/>
         <path d="M134 133 Q131 119 117 116 C105 106 118 100 102 83 Q125 81 128 99 C151 95 158 122 134 133Z"/>
       </g>
     </svg>
+    <div class="jerk-bubble" lang="en" role="status" aria-atomic="true">
+      <svg viewBox="0 0 224 86" aria-hidden="true" focusable="false">
+        <path d="M13 16 Q25 5 62 6 C105 2 167 3 185 14 Q207 25 193 47 Q190 52 181 56 Q190 71 220 82 Q184 79 159 63 C131 69 47 69 23 61 Q2 54 5 34 Q5 23 13 16Z"/>
+      </svg>
+      <span></span>
+    </div>
   </div>
 </section>
 <div class="home-content">
@@ -353,6 +361,7 @@
 </footer>
   </main>
 
+  <script src="js/jerkman.js"></script>
   <script src="js/dayt.js"></script>
 </body>
 

@@ -103,3 +103,74 @@
     100% { opacity: 0; transform: translate(-129px, -154px) scale(3.2, 1.6) skewX(19deg); }
   }
 }
+
+.jerk-talk {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.jerk-talk:focus-visible {
+  outline: 2px solid #faf7f2;
+  outline-offset: 4px;
+}
+
+.jerk-bubble {
+  position: absolute;
+  bottom: 86%;
+  right: 27%;
+  width: 224px;
+  aspect-ratio: 224 / 86;
+  opacity: 0;
+  transform-origin: 98% 96%;
+  color: #191815;
+  font: 700 17px/1 "Comic Sans MS", "Chalkboard SE", "Marker Felt", cursive;
+  white-space: nowrap;
+}
+
+.jerk-bubble svg {
+  display: block;
+  width: 100%;
+  fill: #fff9e9;
+  stroke: #171612;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.jerk-bubble span {
+  position: absolute;
+  inset: 0 10% 20% 0;
+  display: grid;
+  place-items: center;
+  transform: rotate(-2deg);
+}
+
+@media (max-width: 768px) {
+  .jerk-bubble {
+    width: 178px;
+    font-size: 14px;
+  }
+}
+
+.jerk-bubble.speaking {
+  animation: jerk-speech 3.3s ease-out both;
+}
+
+@keyframes jerk-speech {
+  0% { opacity: 0; transform: scale(.74); }
+  4% { opacity: 1; transform: scale(1.035); }
+  8%, 91% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jerk-bubble.speaking {
+    animation: none;
+    opacity: 1;
+  }
+}
