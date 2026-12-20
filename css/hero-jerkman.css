@@ -104,7 +104,8 @@
   }
 }
 
-.jerk-talk {
+.jerk-talk,
+.demekin-talk {
   display: block;
   width: 100%;
   padding: 0;
@@ -120,7 +121,7 @@
   outline-offset: 4px;
 }
 
-.jerk-bubble {
+:is(.jerk-bubble, .demekin-bubble) {
   position: absolute;
   bottom: 86%;
   right: 27%;
@@ -133,7 +134,7 @@
   white-space: nowrap;
 }
 
-.jerk-bubble svg {
+:is(.jerk-bubble, .demekin-bubble) svg {
   display: block;
   width: 100%;
   fill: #fff9e9;
@@ -142,7 +143,7 @@
   stroke-linejoin: round;
 }
 
-.jerk-bubble span {
+:is(.jerk-bubble, .demekin-bubble) span {
   position: absolute;
   inset: 0 10% 20% 0;
   display: grid;
@@ -151,13 +152,13 @@
 }
 
 @media (max-width: 768px) {
-  .jerk-bubble {
+  :is(.jerk-bubble, .demekin-bubble) {
     width: 178px;
     font-size: 14px;
   }
 }
 
-.jerk-bubble.speaking {
+:is(.jerk-bubble, .demekin-bubble).speaking {
   animation: jerk-speech 3.3s ease-out both;
 }
 
@@ -169,8 +170,38 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jerk-bubble.speaking {
+  :is(.jerk-bubble, .demekin-bubble).speaking {
     animation: none;
     opacity: 1;
+  }
+}
+
+.demekin {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.demekin-talk:focus-visible {
+  outline: 2px solid #1b3b2b;
+  outline-offset: 4px;
+}
+
+/* Side tail keeps the lettering below the last line of the introduction. */
+.demekin-bubble {
+  inset: -12px auto auto 63%;
+  width: 264px;
+  aspect-ratio: 264 / 66;
+  transform-origin: 2% 54%;
+}
+
+.demekin-bubble span {
+  inset: 0 0 0 10%;
+}
+
+@media (max-width: 768px) {
+  .demekin-bubble {
+    top: -22px;
+    width: min(214px, calc(100vw - 94px));
   }
 }

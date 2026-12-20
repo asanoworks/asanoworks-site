@@ -97,3 +97,32 @@
     font-size: 27.5px;
   }
 }
+
+/* Center on the gap between SERVICE and WORKS (190/180px, mobile 140/120px). */
+.service {
+  position: relative;
+}
+
+.demekin-scene {
+  display: none;
+  position: absolute;
+  left: max(60px, calc((100% - 1560px) / 2));
+  bottom: 5px;
+  transform: translateY(50%);
+  scroll-margin-top: 30vh;
+  width: 160px;
+  height: auto;
+  pointer-events: none;
+}
+
+:root[data-hero-theme="night"] .demekin-scene {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .demekin-scene {
+    left: 28px;
+    bottom: 10px;
+    width: 80px;
+  }
+}
