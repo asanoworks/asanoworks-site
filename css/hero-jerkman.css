@@ -8,7 +8,7 @@
   padding-bottom: 43px;
 }
 
-.jerkman {
+.jerk-grill {
   display: none;
   position: absolute;
   right: max(60px, calc((100% - 1560px) / 2));
@@ -18,7 +18,7 @@
   pointer-events: none;
 }
 
-:root[data-hero-theme="night"] .jerkman {
+:root[data-hero-theme="night"] .jerk-grill {
   display: block;
 }
 
@@ -31,9 +31,75 @@
     padding-bottom: 48px;
   }
 
-  .jerkman {
+  .jerk-grill {
     right: 28px;
     bottom: 23px;
     width: 88px;
+  }
+}
+
+.jerkman {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grill-smoke {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-hero-theme="night"] .grill-smoke {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: #c2c3c0;
+  }
+
+  /* Vary the density independently of each plume's travel time. */
+  .grill-smoke g {
+    animation: charcoal-density 17.9s -1s ease-in-out infinite;
+  }
+
+  .grill-smoke path {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    filter: blur(6px);
+    animation: charcoal-drift 5.7s -1.1s linear infinite;
+  }
+
+  .grill-smoke path:nth-child(2) {
+    animation-duration: 6.8s;
+    animation-delay: -4.5s;
+    --middle: -27px;
+    --spread: 2.85;
+  }
+
+  .grill-smoke path:nth-child(3) {
+    animation-duration: 4.9s;
+    animation-delay: -2.3s;
+    --middle: -55px;
+    --spread: 2.2;
+  }
+
+  @keyframes charcoal-density {
+    0%, 100% { opacity: .58; }
+    12%, 61% { opacity: .68; }
+    18%, 70% { opacity: 1; }
+    32%, 84% { opacity: .51; }
+    46% { opacity: .74; }
+  }
+
+  /* 154 SVG units rise 77px on desktop and 34px on mobile. */
+  @keyframes charcoal-drift {
+    0%   { opacity: 0; transform: translate(0, 0) scale(.48, .24); }
+    14%  { opacity: .36; transform: translate(-6px, -9px) scale(.92, .56) skewX(7deg); }
+    32%  { opacity: .39; transform: translate(-19px, -32px) scale(1.36, .93) skewX(24deg); }
+    53%  { opacity: .28; transform: translate(var(--middle, -42px), -65px) scale(1.65, 1.16) skewX(12deg); }
+    76%  { opacity: .14; transform: translate(-79px, -106px) scale(var(--spread, 2.4), 1.32) skewX(30deg); }
+    100% { opacity: 0; transform: translate(-129px, -154px) scale(3.2, 1.6) skewX(19deg); }
   }
 }
