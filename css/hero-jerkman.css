@@ -1,0 +1,39 @@
+/* Preserve the former artwork row so the copy and background stay in place. */
+.hero {
+  display: grid;
+  grid-template-rows: auto minmax(327px, 1fr);
+}
+
+.hero .hero-inner {
+  padding-bottom: 43px;
+}
+
+.jerkman {
+  display: none;
+  position: absolute;
+  right: max(60px, calc((100% - 1560px) / 2));
+  bottom: 63px;
+  width: 200px;
+  height: auto;
+  pointer-events: none;
+}
+
+:root[data-hero-theme="night"] .jerkman {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-rows: auto minmax(284px, 1fr);
+  }
+
+  .hero .hero-inner {
+    padding-bottom: 48px;
+  }
+
+  .jerkman {
+    right: 28px;
+    bottom: 23px;
+    width: 88px;
+  }
+}
