@@ -205,3 +205,29 @@
     width: min(214px, calc(100vw - 94px));
   }
 }
+
+/* Ground each illustration without shading its outline or hit area. */
+.jerk-grill,
+.demekin-scene {
+  isolation: isolate;
+}
+
+.jerk-grill::before,
+.demekin-scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: -6%;
+  width: 112%;
+  height: 14%;
+  bottom: -4%;
+  background: radial-gradient(ellipse closest-side, rgb(3 10 6 / 58%),
+    rgb(3 10 6 / 36%) 48%, transparent 100%);
+}
+
+.demekin-scene::before {
+  bottom: -5%;
+  background: radial-gradient(ellipse closest-side, rgb(40 32 22 / 27%),
+    rgb(40 32 22 / 15%) 48%, transparent 100%);
+}
