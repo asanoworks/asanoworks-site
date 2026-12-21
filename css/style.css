@@ -279,7 +279,7 @@ z-index: 1;
   background-color: #ffffff;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
-    url("../images/japanese-paper_00478.jpg");
+    url("../images/japanese-paper_00478.webp");
   background-size: auto, 1440px auto;
   background-position: center, center top;
   background-repeat: no-repeat, repeat;
