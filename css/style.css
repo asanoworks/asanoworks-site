@@ -1585,6 +1585,15 @@ z-index: 1;
   display: none;
 }
 
+.dayt-readable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .dayt-time {
   display: block;
   font-family: "Baskerville", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;

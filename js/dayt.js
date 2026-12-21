@@ -11,6 +11,7 @@
     document.head.appendChild(fontStylesheet);
   }
   const time = clock.querySelector('time');
+  const readable = time.querySelector('.dayt-readable');
   const hoursMinutes = clock.querySelector('.dayt-hours-minutes');
   const seconds = clock.querySelector('.dayt-seconds');
   const date = clock.querySelector('.dayt-date');
@@ -54,7 +55,7 @@
       }
     }
     time.dateTime = `${value}:${secondValue}`;
-    time.setAttribute('aria-label', `現在時刻 ${hours}時${minutes}分${secondValue}秒`);
+    readable.textContent = `現在時刻 ${hours}時${minutes}分${secondValue}秒`;
     const dateValue = dateFormat.format(now).toUpperCase();
     if (date.textContent !== dateValue) {
       date.textContent = dateValue;
