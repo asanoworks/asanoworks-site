@@ -48,6 +48,9 @@
       })(window, document, "clarity", "script", "yyy0h3tqm3");
   </script>
   <link rel="stylesheet" href="css/hero-jerkman.css">
+  <link rel="stylesheet" href="css/street.css">
+  <link rel="stylesheet" href="css/footer-night.css">
+  <script defer src="js/street.js"></script>
 </head>
 
 <body>
@@ -361,6 +364,61 @@
 </section>
 </div>
 <footer class="site-footer">
+  <div class="footer-scene" aria-hidden="true">
+    <svg width="100%" height="100" focusable="false">
+      <defs>
+        <radialGradient id="footer-halo">
+          <stop stop-color="#fff8bf"/>
+          <stop offset=".2" stop-color="#ffab32" stop-opacity=".85"/>
+          <stop offset=".55" stop-color="#ff981c" stop-opacity=".19"/>
+          <stop offset="1" stop-color="#ff981c" stop-opacity="0"/>
+        </radialGradient>
+        <g id="footer-lamp">
+          <circle cy="17" r="26" fill="url(#footer-halo)"/>
+          <path d="M-3 8 Q-3 11 -5 14 C-10 25 7 27 6 17 Q6 14 3 9Z" fill="#ffd165" stroke="#ee9227"/>
+          <path d="M-2 12 Q-7 21 0 22 Q6 21 2 12 L0 16Z" fill="#fffbe3"/>
+          <path d="M-4 0 L4 0 3 9 -3 9Z" fill="#533317" stroke="#24190e"/>
+          <path d="M-3 4 L3 3 M-3 7 L3 6" stroke="#c58b43"/>
+        </g>
+        <g id="footer-mini" transform="scale(.7)"><use href="#footer-lamp"/></g>
+        <path id="footer-wire" vector-effect="non-scaling-stroke"
+          d="M0 1 Q122 36 251 20 Q505 74 752 20 Q884 38 1000 1"/>
+        <path id="footer-wire-small" vector-effect="non-scaling-stroke"
+          d="M0 1 Q155 20 333 10 Q503 34 667 10 Q848 20 1000 1"/>
+      </defs>
+      <svg width="100%" height="50" viewBox="0 0 1000 50" preserveAspectRatio="none" class="footer-lights-wide">
+        <use href="#footer-wire" fill="none" stroke="#160f08" stroke-width="2.6"/>
+        <use href="#footer-wire" fill="none" stroke="#88552e" stroke-width=".9" stroke-dasharray="4 2 1 3"/>
+      </svg>
+      <svg width="100%" height="24" viewBox="0 0 1000 24" preserveAspectRatio="none" class="footer-lights-small">
+        <use href="#footer-wire-small" fill="none" stroke="#160f08" stroke-width="2"/>
+        <use href="#footer-wire-small" fill="none" stroke="#88552e" stroke-width=".9" stroke-dasharray="4 2 1 3"/>
+      </svg>
+      <g class="footer-lights-wide">
+        <use href="#footer-lamp" x="4.5%" y="12" transform="skewX(-5)"/>
+        <use href="#footer-lamp" x="13.6%" y="24" transform="skewX(4)"/>
+        <use href="#footer-lamp" x="22.7%" y="23" transform="skewX(-6)"/>
+        <use href="#footer-lamp" x="31.8%" y="32" transform="skewX(3)"/>
+        <use href="#footer-lamp" x="40.9%" y="43" transform="skewX(-3)"/>
+        <use href="#footer-lamp" x="50%" y="47"/>
+        <use href="#footer-lamp" x="59.1%" y="44" transform="skewX(4)"/>
+        <use href="#footer-lamp" x="68.2%" y="33" transform="skewX(-4)"/>
+        <use href="#footer-lamp" x="77.3%" y="23" transform="skewX(5)"/>
+        <use href="#footer-lamp" x="86.4%" y="25" transform="skewX(-3)"/>
+        <use href="#footer-lamp" x="95.5%" y="12" transform="skewX(4)"/>
+      </g>
+      <g class="footer-lights-small">
+        <use href="#footer-mini" x="6%" y="7" transform="skewX(-4)"/>
+        <use href="#footer-mini" x="19%" y="12" transform="skewX(5)"/>
+        <use href="#footer-mini" x="31%" y="11" transform="skewX(-4)"/>
+        <use href="#footer-mini" x="44%" y="21" transform="skewX(4)"/>
+        <use href="#footer-mini" x="56%" y="21" transform="skewX(-6)"/>
+        <use href="#footer-mini" x="69%" y="11" transform="skewX(5)"/>
+        <use href="#footer-mini" x="81%" y="12" transform="skewX(-3)"/>
+        <use href="#footer-mini" x="94%" y="7" transform="skewX(4)"/>
+      </g>
+    </svg>
+  </div>
   <a href="#top">
     <img
       src="images/logo_horizontal_green_asagara.png"

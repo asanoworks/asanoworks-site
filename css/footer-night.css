@@ -1,0 +1,43 @@
+.footer-scene { display:none }
+
+:root[data-hero-theme="night"] .site-footer {
+  position:relative;
+  height:294px;
+  padding:144px 0 0;
+}
+:root[data-hero-theme="night"] .footer-scene {
+  --stack:196px;
+  --side:calc(15.6% - 98px);
+  display:block;
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.footer-scene::before,
+.footer-scene::after {
+  content:"";
+  position:absolute;
+  bottom:13px;
+  width:var(--stack);
+  height:calc(var(--stack) + 8px);
+  background:
+    url("../images/footer-speaker.webp") center top / 100% auto no-repeat,
+    radial-gradient(ellipse 49% 6% at 52% 94%, #030701e6 15%, #04080099 52%, transparent);
+}
+.footer-scene::before { left:var(--side); transform:scaleX(-1) }
+.footer-scene::after { right:var(--side) }
+.footer-lights-small { display:none }
+
+@media (max-width:768px) {
+  :root[data-hero-theme="night"] .site-footer { height:186px; padding-top:90px }
+  :root[data-hero-theme="night"] .site-footer .footer-logo { width:128px }
+  :root[data-hero-theme="night"] .site-footer .footer-copy { margin-top:9px; font-size:10px }
+  :root[data-hero-theme="night"] .footer-scene {
+    --stack:94px;
+    --side:calc(14% - 47px);
+  }
+  .footer-scene::before, .footer-scene::after { bottom:16px }
+  .footer-lights-wide { display:none }
+  .footer-lights-small { display:inline }
+}
