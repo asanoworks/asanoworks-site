@@ -1214,6 +1214,74 @@ z-index: 1;
   transition: opacity 0.3s ease;
 }
 
+.introduction-link {
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  border: 0;
+  padding: 0;
+}
+
+.introduction-link span {
+  display: inline-block;
+  border-bottom: 1px solid rgba(18, 64, 48, 0.55);
+  padding-bottom: 3px;
+}
+
+.quality .section-inner {
+  max-width: 1560px;
+  width: calc(100% - 120px);
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.quality .section-label {
+  margin-bottom: 32px;
+}
+
+.quality-title {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1.8;
+  letter-spacing: 0.08em;
+}
+
+.quality p:not(.section-label) {
+  margin: 28px 0 0;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 2;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 768px) {
+  .introduction-link {
+    margin-top: 16px;
+    padding: 9px 0;
+  }
+
+  .quality .section-inner {
+    width: auto;
+    padding: 32px 28px 136px;
+  }
+
+  .quality .section-label { margin-bottom: 24px; }
+  .quality-title { font-size: 28px; line-height: 1.75; }
+  .quality p:not(.section-label) { font-size: 14px; margin-top: 20px; }
+}
+
+/* Keep the ABOUT cast and speech above its boundary clear of the copy. */
+@media (min-width: 769px) and (max-width: 1120px) {
+  .quality .section-inner { padding-bottom: 180px; }
+}
+
+@media (max-width: 359px) {
+  .quality .quality-title + p { margin-right: -12px; }
+  .quality-title { font-size: 25px; letter-spacing: 0.04em; }
+  .quality p:not(.section-label) { letter-spacing: 0.02em; }
+}
+
 .service-price-link:hover {
   opacity: 0.6;
 }
