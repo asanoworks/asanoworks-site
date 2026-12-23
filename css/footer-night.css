@@ -1,8 +1,30 @@
+.footer-instagram {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  width:fit-content;
+  min-height:44px;
+  margin:0 auto;
+  padding:0 8px;
+  color:var(--hero-ink);
+  font-size:14px;
+  letter-spacing:.04em;
+  text-decoration:none;
+}
+.footer-instagram:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:1px;
+}
+@media (hover:hover) {
+  .footer-instagram:hover { opacity:.85 }
+}
+.site-footer .footer-copy { margin-top:0 }
+
 .footer-scene { display:none }
 
 :root[data-hero-theme="night"] .site-footer {
   position:relative;
-  height:294px;
+  min-height:314px;
   padding:144px 0 0;
 }
 :root[data-hero-theme="night"] .footer-scene {
@@ -30,9 +52,9 @@
 .footer-lights-small { display:none }
 
 @media (max-width:768px) {
-  :root[data-hero-theme="night"] .site-footer { height:186px; padding-top:90px }
+  :root[data-hero-theme="night"] .site-footer { min-height:206px; padding-top:90px }
   :root[data-hero-theme="night"] .site-footer .footer-logo { width:128px }
-  :root[data-hero-theme="night"] .site-footer .footer-copy { margin-top:9px; font-size:10px }
+  :root[data-hero-theme="night"] .site-footer .footer-copy { font-size:10px }
   :root[data-hero-theme="night"] .footer-scene {
     --stack:94px;
     --side:calc(14% - 47px);

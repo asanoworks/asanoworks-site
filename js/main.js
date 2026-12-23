@@ -26,3 +26,12 @@
     if (!document.hidden) updateHero();
   });
 })();
+
+document.addEventListener('DOMContentLoaded', () => {
+  const instagram = document.querySelector('.footer-instagram');
+  instagram?.addEventListener('click', () => {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'instagram_click', { link_url: instagram.href });
+    }
+  });
+});
