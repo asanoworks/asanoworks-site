@@ -52,56 +52,36 @@
     return { angle, age, dark: age < .23 || angle > 357 };
   }
 
-  // A fixed seed keeps the paper grain and soft lunar markings still.
-  function paper() {
-    const sheet = document.createElement('canvas');
-    sheet.width = sheet.height = moon.width;
-    const g = sheet.getContext('2d');
-    let seed = 1729;
-    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const wash = g.createRadialGradient(108, 90, 8, 160, 160, 165);
-    wash.addColorStop(0, '#fffaeb');
-    wash.addColorStop(1, '#f7e4ae');
-    g.fillStyle = wash;
-    g.fillRect(0, 0, 320, 320);
-    for (const [x,y,r] of [[62,127,64],[118,90,48],[88,168,42],[184,72,36],
-      [210,120,55],[265,138,32],[204,182,30],[131,236,33],[251,220,23]]) {
-      const haze = g.createRadialGradient(x,y,r*.28,x,y,r);
-      haze.addColorStop(0, 'rgba(151,127,78,.16)');
-      haze.addColorStop(1, 'rgba(151,127,78,0)');
-      g.fillStyle = haze;
-      g.fillRect(x-r,y-r,r*2,r*2);
-    }
-    for (const size of [18, 56, 160, 320]) {
-      const layer = document.createElement('canvas');
-      layer.width = layer.height = size;
-      const ink = layer.getContext('2d');
-      const dots = ink.createImageData(size,size);
-      for (let i = 0; i < dots.data.length; i += 4) {
-        dots.data[i] = dots.data[i+1] = dots.data[i+2] = random()*255;
-        dots.data[i+3] = 255;
-      }
-      ink.putImageData(dots,0,0);
-      g.globalAlpha = size === 320 ? .14 : .07;
-      g.globalCompositeOperation = 'soft-light';
-      g.drawImage(layer,0,0,320,320);
-    }
-    g.globalCompositeOperation = 'source-over';
-    g.lineWidth = .8;
-    for (let i=0; i<2600; i++) {
-      const x=random()*320, y=random()*320, a=random()*Math.PI;
-      g.strokeStyle = random() < .6 ? '#fffdf3' : '#bc9e64';
-      g.beginPath();
-      g.moveTo(x,y);
-      g.lineTo(x+Math.cos(a)*10, y+Math.sin(a)*10);
-      g.stroke();
-    }
-    return sheet;
+  // Prepare the unmasked surface once. Never show a partial or failed image.
+  let texture, requested = false;
+  function loadSurface() {
+    if (requested) return;
+    requested = true;
+    const image = new Image();
+    image.decoding = 'async';
+    image.onload = () => {
+      const size = 560;
+      const sheet = document.createElement('canvas');
+      sheet.width = sheet.height = size;
+      const g = sheet.getContext('2d');
+      if (!g) return;
+      g.fillStyle = '#ffeac1';
+      g.fillRect(0, 0, size, size);
+      const inset = -size * .01;
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(image, inset, inset, size * 1.02, size * 1.02);
+      g.globalCompositeOperation = 'screen';
+      g.fillStyle = 'rgba(255,249,228,0.23)';
+      g.fillRect(0, 0, size, size);
+      texture = sheet;
+      lastMinute = undefined;
+      update();
+    };
+    image.onerror = () => { moon.hidden = true; };
+    image.src = 'images/moon-vintage.webp';
   }
 
-  let texture;
   function paint(angle) {
-    texture ||= paper();
     const radius = moon.width / 2;
     const c = Math.cos(angle * radians);
     ctx.clearRect(0,0,moon.width,moon.height);
@@ -112,7 +92,10 @@
     ctx.arc(0,0,radius,-Math.PI/2,Math.PI/2);
     ctx.ellipse(0,0,Math.abs(c)*radius,radius,0,Math.PI/2,-Math.PI/2,c>0);
     ctx.clip();
-    ctx.drawImage(texture,-radius,-radius);
+    // Mirror the terminator only; keep the original lunar features oriented.
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(texture, 0, 0, moon.width, moon.height);
     ctx.restore();
   }
 
@@ -153,16 +136,27 @@
     const elapsed = ((now.getHours()+6)%24)*3600 + now.getMinutes()*60 + now.getSeconds();
     if (elapsed >= 39600) { moon.hidden = true; return; }
     const minute = Math.floor(now.getTime()/60000);
-    if (minute !== lastMinute) {
+    const phaseChanged = minute !== lastMinute;
+    if (phaseChanged) {
       phase = phaseAt(now.getTime());
       lastMinute = minute;
-      if (!phase.dark) paint(phase.angle);
     }
     const progress = elapsed / 39600;
     if (reduced.matches) fixedProgress ??= progress;
     else fixedProgress = undefined;
-    if (phase.dark) moon.hidden = true;
-    else place(fixedProgress ?? progress);
+    if (!phase.dark && !texture) loadSurface();
+    if (phase.dark || !texture) moon.hidden = true;
+    else {
+      place(fixedProgress ?? progress);
+      if (!moon.hidden) {
+        // Match the raster to the rendered diameter, including after a resize.
+        const pixels = Math.min(texture.width,
+          Math.ceil(parseFloat(moon.style.width) * (window.devicePixelRatio || 1)));
+        const resized = moon.width !== pixels;
+        if (resized) moon.width = moon.height = pixels;
+        if (resized || phaseChanged) paint(phase.angle);
+      }
+    }
     const interval = reduced.matches || moon.hidden ? 60000 : 10000;
     timer = setTimeout(update, interval - now.getTime()%interval);
   }
@@ -178,4 +172,3 @@
   document.addEventListener('visibilitychange',update);
   update();
 })();
-

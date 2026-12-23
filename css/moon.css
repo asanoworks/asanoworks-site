@@ -1,13 +1,14 @@
 .hero-moon {
-  --moon-glow: rgba(255, 226, 148, .23);
+  --moon-glow: 6px;
+  --moon-halo: 24px;
   position: absolute;
   inset: 0 auto auto 0;
   height: auto;
   pointer-events: none;
-  filter: drop-shadow(0 0 7px var(--moon-glow));
+  filter: drop-shadow(0 0 var(--moon-glow) #fff2bc44)
+          drop-shadow(0 0 var(--moon-halo) #ffdc872e);
 }
 
 @media (max-width: 768px) {
-  .hero-moon { filter: drop-shadow(0 0 3px var(--moon-glow)); }
+  .hero-moon { --moon-glow: 2px; --moon-halo: 6px; }
 }
-
