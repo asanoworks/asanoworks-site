@@ -41,11 +41,19 @@ body {
   position: relative;
   width: min(1560px, calc(100% - 120px));
   margin: 0 auto;
-  padding-top: 210px;
+  --hero-inset: 210px;
+  padding-top: var(--hero-inset);
+}
+
+.hero-message {
+  display: contents;
+  --ow-left: 161.364286;
+  --ow-size: 606.507143;
 }
 
 .hero-logo {
-    /* One logo width controls all artwork; the parent scales the whole group. */
+    /* Artwork coordinates: 779 x 91, anchored at the lower left. */
+    --hero-unit: calc(var(--hero-logo-width) / 779);
     --hero-logo-width: 420px;
     width: 540px;
     height: 100px;
@@ -66,15 +74,24 @@ body {
 z-index: 1;
 }
 
-#hero-logo-img {
+#hero-logo-img,
+#hero-asagara {
   width: var(--hero-logo-width);
 }
 
+#hero-asagara {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+/* Ow includes the transparent margins of its square canvas. */
 #ow-night {
   position: absolute;
-  width: calc(var(--hero-logo-width) * 327 / 420);
-  left: calc(var(--hero-logo-width) * 87 / 420);
-  bottom: calc(var(--hero-logo-width) * -197 / 420);
+  width: calc(var(--hero-unit) * var(--ow-size));
+  left: calc(var(--hero-unit) * var(--ow-left));
+  bottom: calc(var(--hero-unit) * -365.388095);
   display: block;
   opacity: 0.08;
   z-index: 0;
@@ -83,22 +100,18 @@ z-index: 1;
 #red-eye-left,
 #red-eye-right {
   position: absolute;
-  /* Alpha-outline fit in the 779 x 91 logo: x=341.25, y=32.25, 46 x 50.25.
-     The right o is empty; repeat the same pattern 203 source pixels right.
-     The common parent supplies the 1.12 scale for all artwork. */
-  width: calc(var(--hero-logo-width) * 46 / 779);
-  height: calc(var(--hero-logo-width) * 50.25 / 779);
+  bottom: calc(var(--hero-unit) * 8.5);
+  width: calc(var(--hero-unit) * 46);
+  height: calc(var(--hero-unit) * 50.25);
   z-index: 2;
 }
 
 #red-eye-left {
-  left: calc(var(--hero-logo-width) * 341.25 / 779);
-  bottom: calc(var(--hero-logo-width) * 8.5 / 779);
+  left: calc(var(--hero-unit) * 341.25);
 }
 
 #red-eye-right {
-  left: calc(var(--hero-logo-width) * 544.25 / 779);
-  bottom: calc(var(--hero-logo-width) * 8.5 / 779);
+  left: calc(var(--hero-unit) * 544.25);
 }
 
 .hero-title {
@@ -110,21 +123,71 @@ z-index: 1;
   line-height: 96px;
 }
 
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost/jost-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Reserve the original line box while the web font loads. */
 .hero-subtitle {
   margin: 0;
-  font-family: "Century Gothic", sans-serif;
+  font-family: "Jost", "Century Gothic", sans-serif;
+  font-style: normal;
+  line-height: 38px;
   font-size: 25px;
   font-weight: 400;
   letter-spacing: 0.12em;
 }
+@media (min-width: 769px) {
+  .hero-message {
+    display: block;
+    --logo-width: min(420px, calc((100vw - 48px) * 0.55));
+    --logo-scale: calc(1.12 * 1.353);
+    --display-width: calc(var(--logo-width) * var(--logo-scale));
+    --ow-center: calc(var(--display-width) * (var(--ow-left) + var(--ow-size) / 2) / 779);
+    --logo-row: 100px;
+    --logo-height: calc(var(--display-width) * 91 / 779);
+    margin-left: calc(50% - var(--ow-center));
+    /* Center the visible art and copy, retaining the original grid footprint. */
+    transform: translateY(calc(max(50svh, 360px) - var(--hero-inset) - 50% - (var(--logo-row) - var(--logo-height)) / 2));
+  }
+
+  .hero-message .hero-logo {
+    --hero-logo-width: var(--logo-width);
+    height: var(--logo-row);
+    transform: scale(var(--logo-scale));
+  }
+}
+
+/* Break at the existing phrase boundary when the centered column narrows. */
+@media (min-width: 769px) and (max-width: 1259px) {
+  .hero-message .hero-title .sp-only { display: block; }
+}
+
+/* The former full-width heading occupied one line here. Keep its grid space. */
+@media (min-width: 1061px) and (max-width: 1259px) {
+  .hero-message { margin-bottom: -96px; }
+}
+
 /* =========================
    INTRODUCTION
 ========================= */
 
 .introduction .section-inner {
-  width: min(1560px, calc(100% - 120px));
+  width: min(1080px, calc(100% - 48px));
   margin: 0 auto;
   padding: 160px 0 180px;
+}
+
+/* Keep the prior line measure while aligning to the ABOUT column. */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .introduction .section-inner {
+    width: calc(100% - 120px);
+    margin-left: max(24px, calc(50% - 540px));
+  }
 }
 
 .section-label {
@@ -886,15 +949,6 @@ z-index: 1;
   margin-bottom: 30px;
 }
 
-#red-eyes {
-    width: 86px;
-    left: 98px;
-    bottom: 6px;
-}
-
-.hero-owl {
-  /* display: none; */
-}
 .hero-title {
   font-size: 30px;
   line-height: 51.2px;
@@ -904,6 +958,7 @@ z-index: 1;
 
 .hero-subtitle {
   font-size: 13px;
+  line-height: 20px;
 }
 
 .introduction .section-inner {

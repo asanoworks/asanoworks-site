@@ -61,11 +61,19 @@
   display: block;
 }
 
+/* One state switches both eyes without overlapping the normal pattern. */
+:root[data-hero-eyes="visible"] .hero #hero-asagara,
+:root[data-hero-eyes="visible"] .hero .hero-logo::after {
+  display: none;
+}
+
+:root[data-hero-theme="night"] .hero #hero-asagara,
 :root[data-hero-theme="night"] .hero #hero-logo-img {
   opacity: 0;
 }
 
-:root[data-hero-theme="night"] .hero .hero-logo::before {
+:root[data-hero-theme="night"] .hero .hero-logo::before,
+:root[data-hero-theme="night"] .hero .hero-logo::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -74,7 +82,11 @@
   width: var(--hero-logo-width);
   aspect-ratio: 779 / 91;
   background-color: var(--hero-ink);
-  mask: url("../images/logo_horizontal_green_asagara.png") center / contain no-repeat;
+  mask: url("../images/logo_horizontal_green.png") center / contain no-repeat;
+}
+
+:root[data-hero-theme="night"] .hero .hero-logo::after {
+  mask-image: url("../images/hero-asagara.png");
 }
 
 @media (max-width: 768px) {
