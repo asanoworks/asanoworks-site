@@ -1,22 +1,39 @@
-.footer-instagram {
+.footer-social {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+}
+.footer-social a:last-child svg { fill:#000 }
+.footer-social a:last-child path { fill:#fff }
+:root[data-hero-theme="night"] .footer-social a:last-child svg { fill:#fff }
+:root[data-hero-theme="night"] .footer-social a:last-child path { fill:#000 }
+@media (max-width:379px) {
+  :root[data-hero-theme="night"] .footer-social a {
+    flex-direction:column;
+    justify-content:center;
+    line-height:1.2;
+    gap:3px;
+  }
+}
+.footer-social a {
   display:flex;
   align-items:center;
   gap:7px;
   width:fit-content;
   min-height:44px;
-  margin:0 auto;
+  margin:0;
   padding:0 8px;
   color:var(--hero-ink);
   font-size:14px;
   letter-spacing:.04em;
   text-decoration:none;
 }
-.footer-instagram:focus-visible {
+.footer-social a:focus-visible {
   outline:2px solid currentColor;
   outline-offset:1px;
 }
 @media (hover:hover) {
-  .footer-instagram:hover { opacity:.85 }
+  .footer-social a:hover { opacity:.85 }
 }
 .site-footer .footer-copy { margin-top:0 }
 
