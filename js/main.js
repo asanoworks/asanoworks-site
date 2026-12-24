@@ -22,6 +22,14 @@
   }
 
   updateHero();
+  // Match hero-heritage.css without fetching the inactive theme or breakpoint.
+  const preload = document.createElement('link');
+  preload.rel = 'preload';
+  preload.as = 'image';
+  preload.fetchPriority = 'high';
+  const size = matchMedia('(max-width: 768px)').matches ? 'sp' : 'pc';
+  preload.href = 'images/hero-heritage-' + root.dataset.heroTheme + '-' + size + '.webp';
+  document.head.append(preload);
   window.addEventListener('pageshow', updateHero);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) updateHero();

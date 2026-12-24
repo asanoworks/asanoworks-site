@@ -49,6 +49,18 @@
       "areaServed": {
         "@type": "Country",
         "name": "日本"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "宮城県",
+        "addressLocality": "仙台市",
+        "addressCountry": "JP"
+      },
+      "sameAs": [
+        "https://www.instagram.com/asanoworks.jp/"
+      ],
+      "hasOfferCatalog": {
+        "@id": "https://asanoworks.jp/price.html#catalog"
       }
     },
     {
@@ -58,12 +70,14 @@
       "inLanguage": "ja",
       "publisher": {
         "@id": "https://asanoworks.jp/#organization"
-      }
+      },
+      "@id": "https://asanoworks.jp/#website"
     }
   ]
 }
 </script>
-  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/favicon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96.png">
   <script src="js/main.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/hero-heritage.css">
@@ -89,6 +103,7 @@
   <link rel="stylesheet" href="css/street.css">
   <link rel="stylesheet" href="css/footer-night.css">
   <script defer src="js/street.js"></script>
+  <script defer fetchpriority="low" src="js/contact.js"></script>
 </head>
 
 <body>
@@ -162,8 +177,8 @@
     </h2>
 
     <p class="introduction-text">
-      asanoworksは、そこから一緒に考えます。<br>
-      話を聞き、整理して、あなたの仕事に合ったWebサイトをかたちにします。
+      <span class="phrase">宮城県仙台市を拠点に、</span><span class="phrase">全国の個人事業主や中小企業の</span><span class="phrase">ホームページを制作しています。</span><br>
+      <span class="phrase">制作から公開後の保守、</span><span class="phrase">アクセス解析、集客改善まで。</span><br><span class="phrase">事業の成長に合わせて、</span><span class="phrase">長く付き合える</span><span class="phrase">Webのパートナーを目指しています。</span>
     </p>
     <a href="#contact" class="service-price-link introduction-link"><span>相談する →</span></a>
 
