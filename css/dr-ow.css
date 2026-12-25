@@ -28,7 +28,7 @@ h2{margin:20px 0 30px}
 section p+p{margin-top:20px}
 ul{list-style:none;padding:0;margin:0}
 li{display:flex;align-items:center;padding:17px 0;border-bottom:1px solid #cdd2c6;font-weight:500;font-size:19px}
-li span{display:inline-block;font:20px Georgia;color:#956d29;width:55px}
+li span{display:inline-block;font:20px Georgia;color:#896324;width:55px}
 li:after{content:"";box-sizing:border-box;flex:none;width:30px;height:30px;margin-left:auto;border:1px solid currentColor;border-radius:50%;background:center/60% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10L8 15L17 5' fill='none' stroke='%23153c30' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 
 .dark{background:#153c30;color:#faf7ee}
@@ -41,7 +41,8 @@ li:after{content:"";box-sizing:border-box;flex:none;width:30px;height:30px;margi
 .example h3{font-size:19px;margin-bottom:26px}
 .row{display:flex;justify-content:space-between;align-items:center}
 .sw{width:42%;text-align:center}
-.btn{padding:12px;background:#b89a5e;color:white;margin:12px 0;font-weight:bold}
+.sample{height:56px;margin:12px 0;background:linear-gradient(to right,#fff 30%,var(--gold,#b89a5e) 30%)}
+.sw:last-child .sample{--gold:#8b733d}
 .ratio{font:27px Georgia}
 .end{position:relative;height:344px;display:flex;align-items:center;justify-content:center;gap:44px}
 .end img{width:205px}
@@ -126,7 +127,7 @@ li:after{width:22px;height:22px}
 
 .example{padding:26px 16px}
 .example h3{font-size:15px}
-.btn{padding:10px 0}
+.sample{height:44px}
 .ratio{font-size:21px}
 
 .info p{font-size:12px;letter-spacing:.03em;line-height:2}
