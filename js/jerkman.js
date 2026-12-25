@@ -12,7 +12,11 @@
     let hideTimer;
 
     function track(event, step, dialogue) {
-      window.gtag?.('event', event, { step, dialogue });
+      try {
+        window.gtag?.('event', event, {
+          character_name: name, display_theme: root.dataset.heroTheme, step, dialogue
+        });
+      } catch { /* Keep the character interactive. */ }
     }
 
     function checkView() {

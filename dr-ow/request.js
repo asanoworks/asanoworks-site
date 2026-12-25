@@ -8,6 +8,28 @@
   const details = confirm.querySelector('dl');
   const preview = form.hasAttribute('data-preview');
   let pending = false;
+  let started = false;
+  const sources = new Map([['/', 'home'], ['/index.html', 'home'],
+    ['/price.html', 'price'], ['/works-dr-ow.html', 'works']]);
+  const ref = document.referrer ? new URL(document.referrer) : null;
+  const entry_source = ref?.origin === location.origin
+    ? sources.get(ref.pathname) || 'internal' : 'other';
+
+  // Only fixed labels. Never read field contents or server messages for analytics.
+  function track(event, extra = {}) {
+    if (preview) return;
+    try {
+      window.gtag?.('event', event, {
+        entry_source, contact_route: 'dr_ow',
+        diagnosis_plan: plan.selectedIndex === 1 ? 'precision' : 'free', ...extra
+      });
+    } catch { /* Analytics must not interrupt a request. */ }
+  }
+  form.addEventListener('input', () => {
+    if (started) return;
+    started = true;
+    track('dr_ow_form_start');
+  });
 
   function back() {
     if (pending) return;
@@ -20,6 +42,9 @@
       if (pending) return;
       back();
       if (link.dataset.plan) plan.selectedIndex = Number(link.dataset.plan);
+      track('dr_ow_apply_click', {
+        cta_position: link.closest('#plans') ? 'plans' : link.closest('.hero') ? 'hero' : 'nav'
+      });
     });
   });
   edit.onclick = () => { back(); plan.focus(); };
@@ -47,6 +72,7 @@
     }
     form.hidden = true;
     confirm.hidden = false;
+    track('dr_ow_review');
     send.textContent = plan.selectedIndex ? '精密診断の相談を送信する' : '無料診断を申し込む';
     confirm.querySelector('h3').focus();
   };
@@ -72,8 +98,11 @@
       status.textContent = preview ? '送信完了のプレビューです。入力内容は送信されていません。'
         : plan.selectedIndex ? '精密診断のご相談を受け付けました。メールでご連絡します。'
         : '無料診断のお申し込みを受け付けました。診断書はメールでお届けします。';
+      track('generate_lead');
+      started = false;
       form.reset();
     } catch {
+      track('dr_ow_submit_error');
       status.textContent = '送信を確認できませんでした。入力内容と通信状況をご確認ください。';
     } finally {
       clearTimeout(timeout);

@@ -90,7 +90,7 @@
         observer.disconnect();
         document.removeEventListener('visibilitychange', restart);
         try {
-          window.gtag?.('event', eventName);
+          window.gtag?.('event', eventName, { character_name: 'ow', display_theme: document.documentElement.dataset.heroTheme });
         } catch {
           // Analytics must not interrupt the HERO.
         }

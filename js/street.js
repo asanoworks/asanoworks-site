@@ -44,7 +44,13 @@
     const path = bubble.querySelector('path');
     const text = bubble.querySelector('span');
     let timer, last = -1, clicked = 0, viewed = false;
-    const track = (type, step, dialogue) => window.gtag?.('event', name + '_' + type, {step, dialogue});
+    function track(type, step, dialogue) {
+      try {
+        window.gtag?.('event', name + '_' + type, {
+          character_name: name, display_theme: theme, step, dialogue
+        });
+      } catch { /* Keep the character interactive. */ }
+    }
     if (name === 'girls') {
       mobile.addEventListener('change', () => {
         if (text.textContent) path.setAttribute('d', girlsOutline(last));
