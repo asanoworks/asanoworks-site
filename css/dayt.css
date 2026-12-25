@@ -1,0 +1,29 @@
+body{margin:0;background:#faf8f3;color:#193e31;font:15px/2.1 "Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+header,section,footer{width:min(86%,1120px);margin:auto;padding:clamp(52px,6vw,94px) 0}
+header,footer,small,figcaption,dl{font:600 clamp(10px,1vw,13px)/1.9 Arial,sans-serif;letter-spacing:.09em}
+header{padding-block:40px}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+header a,small{display:block}
+header a:before,small:before,.colors small:after{content:"";display:inline-block;width:34px;border-top:2px solid #b68639;vertical-align:middle;margin-right:14px}
+.colors small:after{margin:0 0 0 14px}
+h1{font:500 clamp(27px,3vw,40px) Arial;letter-spacing:.07em;margin:15px 0 6px}
+h2{font:500 clamp(19px,2vw,28px)/1.7 "Yu Mincho",serif;letter-spacing:.05em;margin:16px 0 26px}
+img{display:block;width:100%;height:auto}
+picture{display:block;max-width:1600px;margin:auto}
+p{max-width:40em;margin:0 0 1.3em}
+.design{background:#113027;color:#faf8f3}
+.design img{max-width:950px;margin:auto;mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent)}
+.colors,figcaption{text-align:center}
+.colors p{margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4vw 2%;margin:auto;max-width:880px}
+figure,dd{margin:0}
+figcaption{margin:14px 0;font-family:Georgia,serif}
+section+section,footer{border-top:1px solid #aab6aa}
+section>figure{margin:40px auto}
+section>figure img{object-fit:contain;height:clamp(180px,23vw,330px);background:#ece9df}
+aside{background:#e9eee6;padding:7%}
+dl{display:grid;grid-template-columns:42% auto;letter-spacing:.03em}
+dt,dd{border-bottom:1px solid #b9c3b9;padding:12px 0}
+footer{display:flex;justify-content:space-between}
+@media(max-width:600px){body{font-size:14px}.design img{mask-image:none}.grid{row-gap:25px}header{padding-block:30px}h2{letter-spacing:0}}
