@@ -68,3 +68,12 @@
  .street-rasta {position:relative;left:-12px;top:-48px;width:90px;height:104px}
  .street-rasta::before {top:122%;height:10%}
 }
+/* Keep the cast and speech between Dr.Ow and ABOUT. */
+.ow-entry + .about { padding-top:236px }
+.ow-entry + .about .street-perfect { bottom:calc(100% - 186px) }
+.ow-entry + .about .street-girls { bottom:calc(100% - 211px) }
+@media(max-width:768px){
+ .ow-entry + .about { padding-top:144px }
+ .ow-entry + .about .street-perfect { bottom:calc(100% - 109px) }
+ .ow-entry + .about .street-girls { bottom:calc(100% - 123px) }
+}
