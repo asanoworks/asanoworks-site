@@ -21,6 +21,8 @@ figure,dd{margin:0}
 figcaption{margin:14px 0;font-family:Georgia,serif}
 section+section,footer{border-top:1px solid #aab6aa}
 section>figure{margin:40px auto}
+main>section:first-of-type>p:last-child,.colors>p{max-width:48em;text-wrap:balance}
+section>figure>p{margin-inline:auto;text-align:center;text-wrap:balance}
 section>figure img{object-fit:contain;height:clamp(180px,23vw,330px);background:#ece9df}
 aside{background:#e9eee6;padding:7%}
 dl{display:grid;grid-template-columns:42% auto;letter-spacing:.03em}
