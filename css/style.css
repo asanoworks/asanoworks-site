@@ -382,10 +382,13 @@ z-index: 1;
   height: auto;
 }
 
+.works-image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
 .works-image-sasaki {
   position: relative;
-  overflow: hidden;
-  aspect-ratio: 1;
   background-color: #faf7f2;
 }
 
@@ -398,17 +401,6 @@ z-index: 1;
   /* Keep the homepage hero in view without the navigation row. */
   clip-path: inset(12% 0 10%);
   transform: translate(-50%, -50%);
-}
-
-/* The 2048px square source has a 2048 x 1536 photo starting at y=261.
-   Hide only its embedded mint bands; keep the photo at its natural ratio. */
-.works-image--rhombus {
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-}
-
-.works-image--rhombus img {
-  transform: translateY(-12.744140625%);
 }
 
 .works-info {
@@ -1851,9 +1843,7 @@ z-index: 1;
     grid-row: 1;
   }
 
-  #works .works-image-sasaki {
-    aspect-ratio: 4 / 3;
-  }
+
 
   #works .works-info {
     padding-bottom: 0;
@@ -1903,4 +1893,9 @@ z-index: 1;
   #contact {
     scroll-margin-top: -232px;
   }
+}
+
+#works .works-image:not(.works-image-sasaki) img {
+  height: 100%;
+  object-fit: cover;
 }
