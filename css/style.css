@@ -337,12 +337,13 @@ z-index: 1;
    WORKS
 ===================== */
 
+.home-content { --home-paper: url("../images/japanese-paper-price.webp"); }
 .home-content,
 .price {
   background-color: #ffffff;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
-    url("../images/japanese-paper_00478.webp");
+    var(--home-paper, url("../images/japanese-paper_00478.webp"));
   background-size: auto, 1440px auto;
   background-position: center, center top;
   background-repeat: no-repeat, repeat;

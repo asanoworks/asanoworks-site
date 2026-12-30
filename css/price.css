@@ -79,3 +79,12 @@
   .fees .fee-card,.fees .checks { padding-inline: 16px; }
 }
 
+
+body {
+  background-color: #fff;
+  background-image: linear-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2)), url("../images/japanese-paper-price.webp");
+  background-size: auto, 1440px auto;
+  background-position: center, center top;
+  background-repeat: no-repeat, repeat;
+}
+.fees .fee-card { background-color: #fff; }

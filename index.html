@@ -80,7 +80,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="images/favicon.png">
   <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96.png">
   <script src="js/main.js?v=ga4-1"></script>
-  <link rel="stylesheet" href="css/style.css?v=works169">
+  <link rel="stylesheet" href="css/style.css?v=paper1230">
   <link rel="stylesheet" href="css/hero-heritage.css">
   <script>
   (function(d) {
@@ -257,10 +257,27 @@
     <article class="works-item">
       <a href="works-rhombus.html" class="works-link">
       <div class="works-image works-image--rhombus">
-        <img
+        <template id="rhombus-preview"><img
           loading="lazy" width="2048" height="2048" src="images/atelier-rhombus-profile.webp"
           alt="atelier Rhombus Webサイト制作"
-        >
+        ></template>
+        <noscript><img
+          loading="lazy" width="2048" height="2048" src="images/atelier-rhombus-profile.webp"
+          alt="atelier Rhombus Webサイト制作"
+        ></noscript>
+        <script>
+          (() => {
+            const template = document.getElementById('rhombus-preview');
+            const show = () => template.replaceWith(template.content);
+            if (!('IntersectionObserver' in window)) return show();
+            const observer = new IntersectionObserver(entries => {
+              if (!entries.some(entry => entry.isIntersecting)) return;
+              observer.disconnect();
+              show();
+            }, { rootMargin: '550px 0px' });
+            observer.observe(template.parentElement);
+          })();
+        </script>
       </div>
 
       <div class="works-info">
